@@ -1,0 +1,341 @@
+
+/* =======================
+   Variables de couleurs
+   ======================= */
+   :root {
+    --green: #2e7d32;       /* vert principal */
+    --light-green: #e8f5e9; /* vert clair pour fonds */
+    --dark: #1b1b1b;        /* couleur sombre pour texte ou footer */
+}
+
+/* =======================
+   Styles globaux
+   ======================= */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--light-green); /* fond principal */
+    color: var(--dark);             /* couleur texte par défaut */
+}
+
+/* =======================
+   Header
+   ======================= */
+/* =======================
+   Header
+======================= */
+header {
+    background: var(--green);
+    color: white;
+    padding: 1.2rem 2rem; /* 2rem pour l'espacement à droite et gauche */
+    display: flex;
+    justify-content: space-between; /* Titre à gauche, nav à droite */
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+/* Conteneur de navigation */
+.nav-links {
+    display: flex;
+    gap: 1.5rem; /* Espace entre les liens */
+}
+
+/* Liens */
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: text-decoration 0.3s;
+}
+
+.nav-links a:hover {
+    text-decoration: underline; /* effet au survol */
+}
+
+/* =======================
+   Section Hero (bannière)
+   ======================= */
+   .hero {
+    text-align: center;
+    padding: 2rem 1rem; /* réduit le padding pour mieux encadrer l'image */
+    background-color: #2e7d32; /* fond au cas où l'image ne charge pas */
+    color: white;
+}
+
+/* Image pleine largeur */
+/* Section Hero */
+/* Section Hero */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3rem 5%;
+    background-color: #f5f5f5;
+  }
+  
+  /* Bloc texte à gauche */
+  .hero-content {
+    flex: 1 1 50%;   /* prend 50% de la largeur */
+    max-width: 50%;
+  }
+  
+  .hero h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #2e7d32;
+  }
+  
+  .hero p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: #333;
+  }
+  
+  .hero .btn {
+    padding: 0.8rem 1.6rem;
+    background: #2e7d32;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .hero .btn:hover {
+    background: #256428;
+  }
+  
+  /* Bloc image à droite */
+  .hero-image {
+    flex: 1 1 50%;   /* prend 50% de la largeur */
+    max-width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .hero-image img {
+    width: 100%;     /* l’image remplit toute la moitié */
+    height: auto;    /* garde les proportions */
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  
+  /* Responsive pour mobile */
+  @media (max-width: 768px) {
+    .hero {
+      flex-direction: column;
+      text-align: center;
+    }
+  
+    .hero-content, .hero-image {
+      max-width: 100%;
+      flex: 1 1 100%;
+    }
+  
+    .hero-image {
+      margin-top: 1.5rem;
+    }
+  }
+  
+  
+  /* Section À propos du Projet A */
+  
+.post {
+    max-width: 1780px;         /* limite la largeur pour éviter que ça s’étale */
+    margin: 2rem auto;        /* centre le texte */
+    padding: 2rem;
+    background: #ffffff;      /* fond clair pour détacher du reste */
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    text-align: center;       /* centrer le contenu */
+  }
+  
+  .post h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: #2e7d32;           /* vert éco */
+  }
+  
+  .post small {
+    display: none;            /* cache la date (style blog) */
+  }
+  
+  .post p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  
+/* =======================
+   Section Engagements
+======================= */
+.features1 {
+    max-width: 1780px;          /* limite la largeur comme .post */
+    margin: 2rem auto;         /* centre la section */
+    padding: 2rem;
+    background: #fff;       /* fond clair */
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    text-align: center;        /* centre le texte comme .post */
+}
+
+.feature1 {
+    margin-bottom: 1.5rem;     /* espace entre les blocs si plusieurs */
+}
+
+.feature1 h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: #2e7d32;
+}
+
+.feature1 p,
+.feature1 ul {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
+    text-align: center;          /* texte aligné à gauche pour lisibilité */
+}
+
+.feature1 ul {
+    list-style: none;
+    margin-left: 1.5rem;
+    padding-left: 0;
+}
+
+.feature1 ul li {
+    margin-bottom: 0.8rem;
+    line-height: 1.5;
+}
+img#mains {
+    width: 500px;
+}
+
+/* =======================
+   Section Features (blocs)
+   ======================= */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 3rem 2rem;
+    background: white;
+}
+
+.feature {
+    background: var(--light-green);
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.feature h3 {
+    margin-top: 0;
+    color: var(--green);
+}
+/* ------------------------------
+   À propos Projet
+------------------------------ */
+
+  
+/* =====================================================
+     Formulaire de contact
+===================================================== */
+form {
+    display: flex;
+    flex-direction: column; /* Empile les champs verticalement */
+    gap: 1rem; /* Espace entre les champs */
+    max-width: 600px; /* Largeur maximale */
+    margin: auto; /* Centrer le formulaire */
+    padding: 2rem; /* Optionnel : espace intérieur */
+    background-color: rgba(46, 125, 50, 0.05); /* Optionnel : fond léger */
+    border-radius: 12px; /* Coins arrondis */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Ombre douce */
+  }
+  
+  input, textarea {
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 100%;
+    box-sizing: border-box; /* Pour que padding ne dépasse pas */
+  }
+  
+  button {
+    cursor: pointer;
+    padding: 0.8rem 1.6rem;
+    background-color: #2ecc71; /* Vert similaire à ton thème */
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    transition: background 0.3s;
+  }
+  
+  button:hover {
+    background-color: #27ae60; /* Vert foncé au survol */
+  }
+  
+  /* Conteneur du titre */
+h2.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;   /* Nécessaire pour l'animation */
+    left: 50%;
+    transform: translateX(-50%); /* Centre horizontalement */
+    cursor: default;
+  }
+  
+  /* Barre animée */
+  h2.section-title::after {
+    content: "";
+    display: block;
+    width: 100%;              
+    height: 4px;
+    background: #2ecc71;      /* Vert (modifiable) */
+    margin: 0.4rem auto 0;    
+    border-radius: 2px;
+    transform: scaleX(0);     /* Caché au départ */
+    transform-origin: center; 
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  /* Apparition au survol */
+  h2.section-title:hover::after {
+    transform: scaleX(1);
+  }
+  
+  
+  /* =====================================================
+     Footer
+  ===================================================== */
+  footer {
+    text-align: center;
+    padding: 2rem 0;
+    background: #f8f8f8;
+    font-size: 0.9rem;
+    color: var(--gray);
+  }
+  
+  /* =====================================================
+     Responsive
+  ===================================================== */
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+    }
+    .nav-links {
+      margin-top: 1rem;
+    }
+  }
+  

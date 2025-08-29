@@ -1,0 +1,219 @@
+/* ------------------------------
+   Styles généraux de la page
+------------------------------ */
+body {
+    font-family: Arial, sans-serif; /* Police principale */
+    margin: 0;                      /* Supprimer les marges par défaut */
+    background: #f9f9f9;            /* Couleur de fond globale */
+    color: #333;                    /* Couleur de texte principale */
+    line-height: 1.6;               /* Améliore la lisibilité */
+}
+
+/* ------------------------------
+   Header du site
+------------------------------ */
+header {
+    background: #22c55e;        /* Fond vert */
+    color: white;               /* Texte blanc */
+    padding: 2rem 2rem;         /* Espacement interne */
+    text-align: center;         /* Centrer le texte */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Ombre légère */
+}
+
+/* Titre principal avec Playfair Display */
+header h1 {
+    font-family: 'Playfair Display', serif; /* Police élégante */
+    font-size: 3rem;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Sous-titre du header */
+header p {
+    font-size: 1.2rem;
+    margin: 0.5rem 0 0;
+    font-style: italic;
+    color: #e0f0d9; /* Vert clair pour contraste doux */
+}
+
+/* Liens du menu */
+header nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 1rem;
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    background: rgba(0,0,0,0.1);
+    transition: background 0.3s;
+}
+
+header nav a:hover {
+    background: rgba(0,0,0,0.2);
+}
+
+/* ------------------------------
+   Listes (UL / LI)
+------------------------------ */
+/* Menu horizontal aligné à droite */
+ul {
+    list-style: none;             /* Supprime les puces */
+    padding: 0 20px;              /* Petit espace à gauche et droite */
+    margin: 0;               
+    display: flex;               
+    justify-content: flex-end;    /* Aligne les li vers la droite */
+    gap: 1.5rem;                  /* Espace entre chaque li */
+}
+
+li {
+    display: inline-block;        /* Assure que les éléments restent en ligne */
+}
+
+/* ------------------------------
+   Conteneur principal
+------------------------------ */
+.container {
+    max-width: 900px;  /* Largeur maximale */
+    margin: auto;      /* Centrage horizontal */
+    padding: 2rem;     /* Espacement interne */
+}
+
+/* ------------------------------
+   Summary (Lire la suite)
+------------------------------ */
+summary {
+    cursor: pointer;          /* Curseur interactif */
+    color: #22c55e;           /* Texte vert */
+    font-weight: bold;        /* Texte en gras */
+    margin-top: 1rem;         /* Espacement avec le texte */
+}
+
+summary:hover {
+    text-decoration: underline; /* Souligné au survol */
+}
+
+/* ------------------------------
+   Bouton Retour en haut
+------------------------------ */
+/* Bouton Retour en haut dans le flux du contenu */
+/* ------------------------------
+   Bouton Retour en haut intégré au contenu
+------------------------------ */
+#back-to-top {
+    display: inline-flex;             /* Pour aligner l’icône et le texte */
+    align-items: center;
+    gap: 0.5rem;                     /* Espace entre la flèche et le texte */
+    padding: 0.6rem 1rem;            /* Espacement interne */
+    font-size: 1rem;
+    font-weight: 500;
+    background: #e0f0d9;             /* Vert très clair, doux */
+    color: #1b5e20;                  /* Vert foncé pour le texte */
+    border: 2px none #22c55e;       /* Bordure verte */
+    border-radius: 8px;              /* Coins arrondis */
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    margin: 2rem 0;                  /* Espace avant et après */
+}
+
+#back-to-top:hover {
+    background: #22c55e;             /* Vert principal au survol */
+    color: white;                     /* Texte devient blanc */
+    transform: translateY(-2px);      /* Légère remontée */
+}
+
+
+/* ------------------------------
+   Carte / Article de blog
+------------------------------ */
+.post {
+    background: white;              
+    padding: 1.5rem;                
+    margin-bottom: 2rem;            
+    border-radius: 10px;            
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Mettre en avant le post le plus récent */
+.post:first-child {
+    border-left: 5px solid #22c55e;  /* Ligne verte à gauche */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transform: translateY(-2px);
+}
+
+/* Titre des articles */
+.post h2 {
+    margin-top: 0;
+    color: #0b3a2b;
+}
+
+/* Date de publication */
+.post small {
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    color: #2e7d32; /* Vert foncé */
+}
+
+/* Effet au survol des posts */
+.post:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* Détails repliables dans les articles */
+details summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #22c55e;
+}
+
+details[open] summary {
+    color: #1b5e20;
+}
+
+/* Section À propos identique aux posts */
+#about, #projet-b {
+    background: #ffffff;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#about h2, #projet-b h2 {
+    margin-top: 0;
+    color: #0b3a2b;
+}
+
+#about small, #projet-b small {
+    color: gray;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+/* ------------------------------
+   Liens
+------------------------------ */
+a {
+    color: #22c55e;          /* Vert principal */
+    text-decoration: none;   /* Supprime le soulignement */
+}
+
+a:hover {
+    text-decoration: underline; /* Souligné au survol */
+}
+
+/* ------------------------------
+   Pied de page
+------------------------------ */
+footer {
+    text-align: center;      /* Centrage du texte */
+    padding: 1rem;           /* Espacement interne */
+    margin-top: 2rem;        /* Espacement avant le footer */
+    background: #f0f0f0;     /* Fond gris clair */
+    font-size: 0.9rem;       /* Texte plus petit */
+}

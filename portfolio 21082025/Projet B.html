@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projet B — Animations</title>
+
+  <style>
+    /* ========== Styles globaux ========== */
+    :root{
+      --green:#28a745;
+      --green-dark:#218838;
+      --bg:#111;
+      --text:#eee;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Arial, Helvetica, sans-serif;
+      transition: background 0.5s ease;
+    }
+
+    header{
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      background:var(--green);
+      color:white;
+      padding:12px 16px;
+      text-align:center;
+      font-weight:600;
+    }
+
+    .container{
+      text-align:center;
+      padding:20px;
+      max-width:980px;
+      width:100%;
+    }
+
+    button{
+      background:var(--green);
+      color:#fff;
+      border:none;
+      padding:10px 16px;
+      border-radius:8px;
+      font-size:16px;
+      margin:8px;
+      cursor:pointer;
+      transition:transform .15s ease, background .15s ease, opacity .15s ease;
+    }
+    button:hover{ transform:scale(1.05); background:var(--green-dark) }
+    button:disabled{ opacity:0.6; cursor:not-allowed; transform:none }
+
+    #message{
+      margin-top:12px;
+      min-height:1.2em;
+      font-size:1.05rem;
+    }
+
+    /* ========== Boîte animée ========== */
+    #box {
+  width: 100px;
+  height: 100px;
+  background-color: #28a745;
+  border-radius: 8px;
+  position: absolute;
+  top: 500px; /* encore plus bas */
+  left: 50%;
+  transform: translateX(-50%);
+  transition: transform 1s ease-in-out, background-color 1s ease-in-out;
+}
+
+
+
+    /* petit conteneur pour espacement si tu veux placer bouton au-dessus */
+    .controls { margin-top:60px; }
+  </style>
+</head>
+<body>
+  <header>Projet B — Animations JavaScript</header>
+
+  <div class="container">
+    <h2>Bienvenue — animations</h2>
+    <p>Teste les 3 boutons : texte, fond, mouvement de la boîte.</p>
+
+    <div class="controls">
+      <button id="btnText" onclick="changerTexte()">Changer le texte</button>
+      <button id="btnBg" onclick="changerFond()">Changer le fond</button>
+      <button id="btnBox" onclick="startBoxSequence()">Animer la boîte</button>
+    </div>
+
+    <p id="message" aria-live="polite"></p>
+
+    <!-- Boîte animée -->
+    <div id="box" aria-hidden="false"></div>
+  </div>
+
+  <script>
+    /* -------------------------
+       Animation 1 : texte
+    ------------------------- */
+    function changerTexte() {
+  const el = document.getElementById('message');
+
+  // Afficher le texte et remettre l'opacité à 1
+  el.innerText = "🎉 Bravo, tu as déclenché une animation !";
+  el.style.opacity = 1;
+  el.style.transition = "opacity 1s"; // transition fluide
+
+  // Après 5 secondes, faire disparaître le texte
+  setTimeout(() => {
+    el.style.opacity = 0;
+  }, 2000);
+}
+
+
+    /* -------------------------
+       Animation 2 : fond
+       Utilise palette fournie (tu peux ajuster)
+    ------------------------- */
+    function changerFond() {
+  const couleurs = ["#89cc2e","#2ecc71","#3498db","#712ecc","#8e44ad","#cc2e89"];
+  const col = couleurs[Math.floor(Math.random() * couleurs.length)];
+
+  // Changer la couleur de fond
+  document.body.style.background = col;
+
+  // Revenir à la couleur de base après 3 secondes (3000 ms)
+  setTimeout(() => {
+    document.body.style.background = "#111"; // couleur de base
+  }, 10000);
+}
+
+
+    /* -------------------------
+       Animation 3 : séquence boîte
+       - la boîte part du centre
+       - va à l'extrémité droite, revient au centre
+       - va à l'extrémité gauche, revient au centre
+       - à chaque étape la couleur change (camaïeu de verts)
+       - protections contre re-clic pendant l'animation
+    ------------------------- */
+    const verts = ["#28a745","#2ecc71","#27ae60","#1e8449","#145a32","#1b6e39"];
+    let isBoxAnimating = false;
+
+    function pickGreen(prev){
+      // choisir un vert différent du précédent si possible
+      let choices = verts.slice();
+      if(prev){
+        choices = choices.filter(c => c !== prev);
+        if(choices.length === 0) choices = verts.slice();
+      }
+      return choices[Math.floor(Math.random() * choices.length)];
+    }
+
+    function startBoxSequence(){
+      if(isBoxAnimating) return; // ignore si déjà en cours
+      isBoxAnimating = true;
+
+      const btn = document.getElementById('btnBox');
+      btn.disabled = true;
+
+      const box = document.getElementById('box');
+      const margin = 12; // marge depuis les bords
+      const duration = 900; // ms pour chaque déplacement
+      const pause = 200; // petite pause entre étapes
+
+      // calcule la distance à partir du centre
+      const screenWidth = window.innerWidth;
+      const boxWidth = box.offsetWidth;
+      const dist = Math.max(0, (screenWidth - boxWidth) / 2 - margin); // px
+
+      let prevColor = window.getComputedStyle(box).backgroundColor;
+      // si pas de couleur définie, initialise
+      box.style.backgroundColor = pickGreen();
+
+      // séquence des étapes avec timeouts en ms
+      // étapes: droite -> centre -> gauche -> centre
+      // on utilise translateX(dist) puis translateX(0) puis translateX(-dist) puis 0
+      const steps = [
+        {x: dist, rotate: 720},   // aller à droite
+        {x: 0,    rotate: 0},     // revenir centre
+        {x: -dist, rotate: -720}, // aller à gauche
+        {x: 0,    rotate: 0}      // revenir centre
+      ];
+
+      let t = 0;
+      // commencer légèrement (force repaint)
+      box.style.transform = `translate(-50%,-50%) translateX(0px) rotate(0deg)`;
+
+      steps.forEach((step, i) => {
+        // délai pour cette étape
+        t += (i === 0 ? 50 : duration + pause);
+        setTimeout(() => {
+          // nouvelle couleur (camaïeu vert)
+          const newColor = pickGreen(prevColor);
+          box.style.backgroundColor = newColor;
+          prevColor = newColor;
+
+          // appliquer transformation : translate(-50%,-50%) + translateX(dx)
+          // on combine translate(-50%,-50%) with translateX(step.x)
+          box.style.transform = `translate(-50%,-50%) translateX(${step.x}px) rotate(${step.rotate}deg)`;
+        }, t);
+      });
+
+      // fin de la dernière transition : t + duration (pour attendre la dernière animation)
+      setTimeout(() => {
+        isBoxAnimating = false;
+        btn.disabled = false;
+      }, t + duration + 50);
+    }
+
+    /* Option : recalculer la position si la fenêtre change pendant l'animation */
+    window.addEventListener('resize', () => {
+      // si tu veux que la boîte suive le redimensionnement en cours,
+      // on pourrait ajuster, mais ici on laisse la séquence finir proprement.
+    });
+  </script>
+  
+  
+    <!-- Lien sous la boîte -->
+    <a href="index.html" style="color: #28a745; display: block; margin-top: 400px; text-decoration: none;">
+      ⬅ Retour au portfolio ici
+    </a>
+  </div>
+  
+</body>
+</html>
+
+
+

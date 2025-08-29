@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio simple et moderne avec une palette de verts." />
+  <link rel="stylesheet" href="style.css">
+  <title>Mon Portfolio</title>
+  
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand"><span class="logo"></span><span>Mon Portfolio</span></div>
+        <div class="nav-links">
+          <a href="#about">À propos</a>
+          <a href="#projects">Projets</a>
+          <a href="Blog.html">Blog</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        
+        <h1>Bonjour, je suis <span style="color:var(--green)">Eve Bertieaux</span></h1>
+        <p class="lead">✨ "Je crée des sites qui racontent une histoire et mettent en avant une véritable identité. Pas des copies conformes des tendances du moment, mais des projets uniques, alignés avec les valeurs de chaque personne ou entreprise."</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">Voir mes projets</a>
+          <a class="btn btn-ghost" href="#contact">Me contacter</a>
+        </div>
+      </div>
+      
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">À propos</h2>
+        <p class="gauche">Depuis mon plus jeune âge, je nourris une véritable passion pour la programmation. <br>Mes premières expériences remontent au Commodore 64, avant de suivre mes premiers cours d’informatique dans le cadre de mon CEB. <br>Au fil des années, j’ai eu l’opportunité d’assister à l’évolution du web, notamment l’apparition du CSS, et d’explorer différents environnements comme Linux.
+            <br>C’est lors de la période du Covid que j’ai décidé de me consacrer pleinement au développement, en approfondissant mes compétences et en consolidant mes connaissances. <br>Aujourd’hui, je poursuis activement mon apprentissage à travers Technofutur à Gosselies ainsi que diverses formations en ligne (Udemy, LinkedIn Learning, YouTube).</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Mes projets pour mon portfolio</h2>
+        <div class="grid projects">
+          <article class="card">
+            <div class="thumb"></div>
+            <div class="card-body">
+                <h3><a href="Projet A.html">Projet A</a></h3>
+              <p class="lead">Landing page éco‑responsable.</p>
+              <div class="tags"><br>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"></div>
+            <div class="card-body">
+                <h3><a href="Projet B.html">Projet B</a></h3>
+              <p class="lead">Un exemple simple de 3 animations avec JavaScript.</p>
+              <div class="tags">
+                <span class="tag">JavaScript</span>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="thumb"></div>
+            <div class="card-body">
+                <h3><a href="Projet C.html">Projet C</a></h3>
+              <p class="lead">Calculatrice Python interactive.</p>
+              <div class="tags"><br>
+                <span class="tag">Python 3</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+      
+      
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <form>
+          <input type="text" placeholder="Votre nom" required />
+          <input type="email" placeholder="Votre email" required />
+          <textarea placeholder="Votre message..."></textarea>
+          <button class="btn btn-primary" type="submit">Envoyer</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Eve Bertieaux
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    console.log("Merde");
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projet A – Une planète plus verte, solutions éco-responsables">
+  <link rel="stylesheet" href="styleA.css">
+  <title>Projet A – Landing page éco-responsable</title>
+</head>
+<body>
+
+  <!-- ------------------------------
+       En-tête / Header
+  ------------------------------ -->
+  <header>
+    <h1>Projet A</h1>
+    <!-- Conteneur des liens de navigation -->
+    <nav class="nav-links">
+      <a href="#">Accueil</a>
+      <a href="#about">À propos</a>
+      <a href="#engagements">Engagements</a>
+      <a href="#contact">Contact</a>
+      <a href="index.html">⬅ Retour au portfolio</a>
+    </nav>
+  </header>
+  
+
+  <!-- ------------------------------
+     Section Hero / Introduction
+------------------------------ -->
+<section class="hero">
+    <div class="hero-content">
+      <h2>Une planète plus verte, un futur plus durable</h2>
+      <p>Découvrez nos solutions éco-responsables pour un quotidien respectueux de l’environnement.</p>
+      <button class="btn">En savoir plus</button>
+    </div>
+    <div class="hero-image">
+      <img src="img/recyclage3.jpg" alt="Recyclage écologique">
+    </div>
+  </section>
+  
+
+  <!-- ------------------------------
+       Section Features / Engagements
+  ------------------------------ -->
+  <section class="features" id="features">
+    <div class="feature">
+      <h3>🌱 Produits durables</h3>
+      <p>Des solutions conçues pour durer et limiter l'impact environnemental.</p>
+    </div>
+    <div class="feature">
+      <h3>🔋 Énergie verte</h3>
+      <p>Nous favorisons l’utilisation d’énergies renouvelables.</p>
+    </div>
+    <div class="feature">
+      <h3>♻️ Recyclage</h3>
+      <p>Nos engagements incluent la réutilisation et le recyclage des matériaux.</p>
+    </div>
+  </section>
+
+  <!-- ------------------------------
+       À propos du Projet A
+  ------------------------------ -->
+  <section class="post" id="about">
+    <h2>À propos du Projet A – Une planète plus verte </h2>
+    
+    <p>
+      Le Projet A a pour objectif de proposer des solutions <strong>éco-responsables</strong> afin de rendre notre quotidien plus respectueux de l’environnement.  
+      <br>Chaque initiative vise à réduire l’empreinte écologique tout en facilitant l’adoption de comportements durables.
+    </p>
+    <p>
+      Ce projet m’a permis d’explorer différentes stratégies pour promouvoir un mode de vie plus vert : optimisation des ressources, choix de matériaux durables, et sensibilisation aux bonnes pratiques écologiques.  
+      <br>L’approche est à la fois pratique et pédagogique, afin que chacun puisse intégrer facilement ces solutions dans sa vie quotidienne.
+    </p>
+    <p>
+      En combinant créativité, innovation et responsabilité, le Projet A illustre comment de petits changements peuvent contribuer à un futur plus durable pour tous.  
+      <br>C’est une étape clé dans ma démarche de partage et de sensibilisation à l’écologie.
+    </p>
+    <p><img src="img/planete.jpg" alt=""></p>
+  </section>
+
+  <!-- ------------------------------
+       Section Engagements
+------------------------------ -->
+<section id="engagements" class="features1">
+    <div class="feature1">
+      <h3> Notre engagement</h3>
+      <p>Le Projet A s’engage pour un quotidien plus respectueux de l’environnement :</p>
+      <ul>
+        <li>Réduire l’empreinte écologique grâce à des solutions durables et responsables.</li>
+        <li>Optimiser les ressources en choisissant des matériaux recyclés et locaux.</li>
+        <li>Encourager le recyclage et la réutilisation pour limiter les déchets.</li>
+        <li>Sensibiliser et partager les bonnes pratiques pour un mode de vie écologique accessible à tous.</li>
+        <li>Allier créativité et innovation pour rendre les gestes écoresponsables simples et concrets.</li>
+      </ul>
+      <p><img src="img/engagements.png" alt="" id="mains"></p>
+      <p><strong>Chaque petit geste compte :</strong> ensemble, nous pouvons construire un futur plus vert et durable.</p>
+    </div>
+    
+  </section>
+  
+
+  <!-- ------------------------------
+       Section Contact
+  ------------------------------ -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <form>
+        <input type="text" placeholder="Votre nom" required />
+        <input type="email" placeholder="Votre email" required />
+        <textarea placeholder="Votre message..." required></textarea>
+        <button class="btn btn-primary" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ------------------------------
+       Pied de page / Footer
+  ------------------------------ -->
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Eve Bertieaux
+      <a href="index.html" style="color: #28a745;">⬅ Retour au portfolio</a>
+    </div>
+  </footer>
+
+  <!-- ------------------------------
+       Script dynamique pour l'année
+  ------------------------------ -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
+

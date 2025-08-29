@@ -1,0 +1,297 @@
+/* =====================================================
+   Variables de couleurs
+===================================================== */
+:root {
+    --green: #2ecc71;
+    --green-dark: #27ae60;
+    --black: #2c3e50;
+    --gray: #7f8c8d;
+    --white: #ffffff;
+  }
+  
+  /* =====================================================
+     Reset simple
+  ===================================================== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  body {
+    background: #fdfdfd;
+    color: var(--black);
+    line-height: 1.6;
+  }
+  
+  /* =====================================================
+     Container
+  ===================================================== */
+  .container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    text-align: center; /* centrer le contenu des sections */
+  }
+  
+  /* =====================================================
+     Header et navigation
+  ===================================================== */
+  header {
+    background: var(--white);
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+  }
+  
+  .brand {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--green-dark);
+  }
+  
+  /* Liens du menu avec barre animée */
+  .nav-links a {
+    position: relative;
+    text-decoration: none;
+    color: var(--black);
+    font-weight: 500;
+    margin-left: 1.5rem;
+    transition: color 0.3s;
+  }
+  
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-in-out;
+    display: block;
+  }
+  
+  .nav-links a:hover::after,
+  .nav-links a:focus::after {
+    transform: scaleX(1);
+  }
+  
+  .nav-links a:hover,
+  .nav-links a:focus {
+    color: var(--green-dark);
+  }
+  
+  /* =====================================================
+     Hero (section d'accueil)
+  ===================================================== */
+  .hero {
+    padding: 5rem 0;
+    text-align: center;
+  }
+  
+  .hero h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+  }
+  
+  .hero h1 span {
+    color: var(--green);
+    white-space: nowrap; /* garde le nom sur une seule ligne */
+  }
+  
+  .hero .lead {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    color: var(--gray);
+  }
+  
+  .cta {
+    margin-top: 2rem;
+  }
+  
+  .btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: background 0.3s, color 0.3s;
+  }
+  
+  .btn-primary {
+    background: var(--green);
+    color: var(--white);
+  }
+  
+  .btn-primary:hover {
+    background: var(--green-dark);
+  }
+  
+  .btn-ghost {
+    border: 2px solid var(--green);
+    color: var(--green);
+    margin-left: 1rem;
+  }
+  
+  .btn-ghost:hover {
+    background: var(--green);
+    color: var(--white);
+  }
+  /* Texte aligné à gauche */
+.gauche {
+    text-align: left;
+    max-width: 1500px; /* limite la largeur pour une meilleure lisibilité */
+    margin: 0 auto 1rem auto; /* centre horizontalement le bloc, marge en bas */
+    line-height: 1.8;
+    color: var(--black);
+  }
+  
+  
+  /* =====================================================
+     Sections
+  ===================================================== */
+  section {
+    padding: 4rem 0;
+  }
+  
+  /* Titre de section centré avec barre animée */
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+    cursor: default;
+  }
+  
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 4px;
+    background: var(--green);
+    margin: 0.5rem auto 0;
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .section-title:hover::after {
+    transform: scaleX(1);
+  }
+  
+  /* =====================================================
+     Projets
+  ===================================================== */
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .thumb {
+    background: #eafaf1;
+    height: 150px;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+  
+  .card-body h3 {
+    margin-bottom: 0.5rem;
+  }
+  
+  .card-body a {
+    color: var(--green-dark);
+    text-decoration: none;
+  }
+  
+  .card-body a:hover {
+    text-decoration: underline;
+  }
+  
+  .tags {
+    margin-top: 0.5rem;
+  }
+  
+  .tag {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    padding: 0.2rem 0.6rem;
+    margin-right: 0.5rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+  }
+  
+  /* =====================================================
+     Formulaire de contact
+  ===================================================== */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 600px;
+    margin: auto;
+  }
+  
+  input, textarea {
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 100%;
+  }
+  
+  button {
+    cursor: pointer;
+  }
+  
+  /* =====================================================
+     Footer
+  ===================================================== */
+  footer {
+    text-align: center;
+    padding: 2rem 0;
+    background: #f8f8f8;
+    font-size: 0.9rem;
+    color: var(--gray);
+  }
+  
+  /* =====================================================
+     Responsive
+  ===================================================== */
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+    }
+    .nav-links {
+      margin-top: 1rem;
+    }
+  }
+  
